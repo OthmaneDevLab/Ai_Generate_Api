@@ -1,0 +1,59 @@
+composer require openai-php/client
+________________
+OPENAI_API_KEY=sk-xxxx...
+________________--
+php artisan make:service OpenAIService
+_________________
+<?php
+
+namespace App\Services;
+
+use OpenAI;
+
+class OpenAIService
+{
+    protected $client;
+
+    public function __construct()
+    {
+        $this->client = OpenAI::client(env('OPENAI_API_KEY'));
+    }
+
+    public function generateText($prompt)
+    {
+        $response = $this->client->chat()->create([
+            'model' => 'gpt-4o-mini',
+            'messages' => [
+                ['role' => 'user', 'content' => $prompt]
+            ],
+        ]);
+
+        return $response['choices'][0]['message']['content'];
+    }
+}
+________________________________-
+php artisan make:controller AIController
+________________
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\OpenAIService;
+use Illuminate\Http\Request;
+
+class AIController extends Controller
+{
+    public function generate(Request $request, OpenAIService $ai)
+    {
+        $request->validate([
+            'prompt' => 'required|string'
+        ]);
+
+        $text = $ai->generateText($request->prompt);
+
+        return response()->json(['result' => $text]);
+    }
+}
+______________________
+Route::post('/ai/generate', [AIController::class, 'generate']);
+_____________________

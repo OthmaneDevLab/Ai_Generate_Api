@@ -1,0 +1,32 @@
+خاصنا مفتاح API ونبعثو لها طلبات HTTP من Laravel.
+باش نخدمو معها، خاصنا مفتاح API ونبعثو لها طلبات HTTP من Laravel.
+
+نفهمو كيفاش خدام الذكاء الاصطناعي
+Laravel → كيدير غير دور "الوسيط":
+User → Laravel API → OpenAI → يرجع الجواب → Laravel → User
+
+___________________________________
+Route::post('/ai/generate', [TextGeneratorController::class, 'generateText']);
+___
+	   $prompt = $request->input('prompt');
+         $apiKey = env('GEMINI_API_KEY');         // 3) رابط API الرسمي
+//         $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey;
+//         $response=Http::withHeaders([
+//             'Content-Type: application/json'
+//         ])->post($url,[
+//             "contents" => [
+//                 [
+//                     "parts" => [
+//                         ["text" => $prompt]
+//                     ]
+//                 ]
+//             ]
+
+//         ]);
+//          return $response->json();
+____________________________________------
+GEMINI_API_KEY=AIzaSyBJGGvytb3gGb2K9VXKa3fmmzOHLqEV1FM
+__________________________________________
+composer require google/generative-ai
+
+
